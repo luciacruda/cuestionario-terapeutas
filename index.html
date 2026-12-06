@@ -128,6 +128,7 @@ const REDES=["Instagram","X","YouTube","TikTok","Substack"];
 /* ty: radio | check | scale | area | text | num.  oth: adds an "Otro" field.  when: shown only if that function returns true */
 const S=[
  {t:"Sobre tu práctica",q:[
+  {id:"nombre",ty:"text",l:"¿Cómo te llamas?"},
   {id:"profesion",ty:"radio",l:"¿Cuál es tu profesión?",o:["Psicología","Fisioterapia","Masaje"],oth:1},
   {id:"anios",ty:"radio",l:"¿Cuántos años llevas ejerciendo?",o:["Menos de 3","De 3 a 10","Más de 10"]},
   {id:"modo",ty:"check",l:"¿Cómo trabajas?",h:"Puedes marcar varias.",o:["Por mi cuenta","En un centro","En equipo","Alquilo sala por horas","En línea desde casa"],oth:1},
@@ -159,7 +160,6 @@ const S=[
  {t:"Para terminar",q:[
   {id:"conoces",ty:"radio",l:"¿Conoces a otras terapeutas en tu situación?",o:["Sí","No"]},
   {id:"conocesQuien",ty:"text",sub:1,l:"Si te parece bien, dinos cómo contactarlas",when:a=>a.conoces==="Sí"},
-  {id:"nombre",ty:"text",l:"Tu nombre (opcional)"},
   {id:"contacto",ty:"text",l:"Teléfono o email (opcional)"}]}
 ];
 const Q=S.flatMap(s=>s.q);
