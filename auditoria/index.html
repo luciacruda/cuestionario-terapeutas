@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antes de la auditoría · Pneuma Estudio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE  calm, warm, unhurried: a therapist giving us ten minutes of rest-time
+   IDEA   a breathing pause: the form behaves like a quiet session sheet, one question at a time down the page
+   PICTURE the form itself, one column, a soft progress line of the seven parts
+   COLOUR white ground, deep plum band, warm apricot accent; plum night
+   TYPE   Instrument Sans 700 titles + Instrument Sans text
+   LAYOUT plum header band; sticky slim bar with progress and part links; one 700px column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170f1b);--ink:light-dark(#22172a,#f3ecf5);--mut:light-dark(#62566b,#b7a9bf);--band:light-dark(#3b2347,#241530);--acc:light-dark(#c8642c,#f0a06d);--accInk:light-dark(#ffffff,#1d1020);--soft:light-dark(#f7f1f8,#22182a);--line:light-dark(#e2d8e6,#3d2f47);--card:light-dark(#ffffff,#1c1322)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:700px;margin:0 auto}
+header{background:var(--band);color:#fff}
+header h1{font-size:clamp(32px,5.2vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:700;margin:0 0 16px;text-wrap:balance}
+header p{margin:0 0 10px;color:#e8dcec;max-width:60ch}
+.meta{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:18px;font-size:15px;color:#d4c3da}
+.meta b{color:#fff;font-weight:600}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.barin{padding:10px max(5vw,16px) 8px}
+.row{display:flex;align-items:center;gap:14px}
+.track{flex:1;height:5px;border-radius:5px;background:var(--soft);overflow:hidden}
+.fill{height:100%;width:0;background:var(--acc);border-radius:5px;transition:width .4s}
+.count{font-size:14px;color:var(--mut);white-space:nowrap;flex:none}
+.nav{display:flex;gap:4px;overflow-x:auto;margin-top:6px;scrollbar-width:none}
+.nav a{flex:none;font-size:14px;color:var(--mut);text-decoration:none;padding:6px 10px;border-radius:20px;white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{background:var(--soft);color:var(--ink)}
+.nav a.done{color:var(--ink)}.nav a.done::before{content:"✓ ";color:var(--acc)}
+main .band{padding-top:16px}
+.sec{padding:30px 0 8px;border-bottom:1px solid var(--line);scroll-margin-top:100px}
+.sec h2{font-size:clamp(24px,3.4vw,30px);line-height:1.1;margin:0 0 4px;font-weight:700;display:flex;gap:12px;align-items:baseline}
+.sec h2 .n{color:var(--acc)}
+.q{border:0;margin:0;padding:18px 0}
+.q legend,.q>label{display:block;font-weight:600;margin-bottom:10px;padding:0;line-height:1.35}
+.q .num{color:var(--mut);font-weight:500;margin-right:6px}
+.h{font-size:15px;color:var(--mut);margin:-4px 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.op{position:relative;cursor:pointer}
+.op input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.op span{display:flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:22px;background:var(--card);font-size:16px;line-height:1.25}
+.op:hover span{border-color:var(--mut)}
+.op input:checked+span{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.op input:focus-visible+span{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:340px}
+.scale .op span{justify-content:center;font-weight:600}
+.ends{display:flex;justify-content:space-between;max-width:340px;font-size:14px;color:var(--mut);margin-top:6px}
+input[type=text],input[type=number],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+input[type=number]{max-width:160px}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--acc) 40%,transparent);border-color:var(--acc)}
+.other{margin-top:8px}
+.sub{margin:4px 0 0 0;padding:4px 0 4px 18px;border-left:3px solid var(--soft)}
+.sub .q{padding:12px 0}
+.unit{font-size:15px;color:var(--mut);margin-left:8px}
+[hidden]{display:none!important}
+.end{padding:30px 0 12px}
+.priv{font-size:15px;color:var(--mut);margin:0 0 18px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;cursor:pointer}
+.btns button{font-size:16px;font-weight:600;min-height:48px;padding:10px 22px;border-radius:24px;border:1px solid var(--acc)}
+.primary{background:var(--acc);color:var(--accInk)}
+.ghost{background:transparent;color:var(--ink);border-color:var(--line)!important}
+button:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px}
+button:disabled{opacity:.6;cursor:wait}
+.msg{margin-top:16px;padding:14px 16px;border-radius:14px;display:none}
+.msg.show{display:block}
+.msg.ok{background:color-mix(in srgb,var(--acc) 14%,var(--bg))}
+.msg.warn{background:var(--soft)}
+.msg h3{margin:0 0 6px;font-size:20px}.msg p{margin:0 0 6px}
+#copyBox{width:100%;min-height:160px;margin-top:10px;display:none;font-size:14px}
+footer{color:var(--mut);font-size:15px}
+@media(max-width:600px){body{font-size:16px}.op span{padding:8px 12px}.sub{padding-left:12px}}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <p style="margin:0 0 10px;color:#d4c3da;font-weight:600;letter-spacing:.02em">Pneuma Estudio</p>
+    <h1>Antes de la auditoría</h1>
+    <p>Este formulario es el primer paso de la auditoría. Cuanto más nos cuentes, más afinada será la reunión y más útil la propuesta. No hay respuestas correctas: marca lo que se parezca a tu día a día y, si algo no encaja, cuéntanoslo con tus palabras, aquí o en un audio a nuestro WhatsApp.</p>
+    <p>No nombres a pacientes ni cuentes casos, tampoco en los audios.</p>
+    <div class="meta"><span><b>Unos 15 minutos</b></span><span>Puedes dejarlo a medias y volver: se guarda en este navegador</span></div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="barin"><div class="wrap">
+    <div class="row">
+      <div class="track" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" id="track"><div class="fill" id="fill"></div></div>
+      <div class="count" id="count"></div>
+    </div>
+    <nav class="nav" id="nav" aria-label="Partes del cuestionario"></nav>
+  </div></div>
+</div>
+
+<main>
+  <div class="band">
+    <form class="wrap" id="f" novalidate>
+      <p hidden><label>No rellenar: <input name="_honey" id="botf" tabindex="-1" autocomplete="off"></label></p>
+      <div id="secs"></div>
+      <div class="end">
+        <p class="priv">Las respuestas solo las leemos las dos personas de Pneuma Estudio, y solo las usamos para preparar tu auditoría. Nos llegan por email a través de FormSubmit, el servicio que envía este formulario. Mientras escribes, el borrador se guarda en este navegador.</p>
+        <div class="btns">
+          <button type="submit" class="primary" id="send">Enviar respuestas</button>
+          <button type="button" class="ghost" id="copy">Copiar respuestas</button>
+          <button type="button" class="ghost" id="reset">Empezar de cero</button>
+        </div>
+        <div class="msg" id="msg" role="status"></div>
+        <textarea id="copyBox" readonly aria-label="Tus respuestas en texto"></textarea>
+      </div>
+    </form>
+  </div>
+  <footer class="band"><div class="wrap">Gracias por tu tiempo. Nos vemos en la auditoría.</div></footer>
+</main>
+
+<script>
+{
+const MAS={ty:"area",l:"¿Algo más?",h:"Lo que no encaje en las opciones, con tus palabras. Si prefieres contarlo hablando, mándanos un audio a nuestro WhatsApp."};
+const m=id=>({...MAS,id});
+const S=[
+ {t:"Tu práctica",q:[
+  {id:"nombre",ty:"text",l:"¿Cómo te llamas y cómo se llama tu proyecto?"},
+  {id:"profesion",ty:"check",l:"¿A qué te dedicas?",o:["Psicología","Psicoterapia","Fisioterapia","Osteopatía","Masaje","Nutrición","Logopedia","Terapia ocupacional","Acompañamiento a la maternidad","Doula","Yoga o movimiento","Arteterapia","Terapia corporal"],oth:1},
+  {id:"anios",ty:"radio",l:"¿Cuántos años llevas?",o:["Menos de 3","De 3 a 10","Más de 10"]},
+  {id:"modo",ty:"check",l:"¿Cómo trabajas?",o:["Por mi cuenta","En un centro","Con un equipo","Alquilo sala por horas","En línea desde casa"],oth:1},
+  {id:"donde",ty:"check",l:"¿Dónde atiendes?",o:["En persona","En línea","A domicilio"]},
+  {id:"ofreces",ty:"check",l:"¿Qué ofreces?",h:"Marca todo lo que hagas.",o:["Sesiones individuales","De pareja","De familia","Grupos","Talleres","Retiros","Cursos en línea","Formación a profesionales","Supervisión","Charlas","Materiales o productos"],oth:1},
+  {id:"ingresos",ty:"radio",l:"De todo eso, ¿qué es lo que más ingresos te da?",o:["Sesiones individuales","Grupos","Talleres","Retiros","Cursos en línea","Formación a profesionales","Materiales o productos"],oth:1},
+  {id:"sesiones",ty:"radio",l:"¿Cuántas sesiones o encuentros haces a la semana?",h:"Cuenta también grupos y talleres.",o:["Menos de 10","De 10 a 20","De 20 a 30","Más de 30"]},
+  {id:"agenda",ty:"check",l:"¿Cómo está tu agenda?",o:["Llena, con lista de espera","Llena","Con huecos","Irregular según la temporada","Quiero llenarla","Quiero trabajar menos horas"]},
+  {id:"precio",ty:"radio",l:"Si haces sesiones individuales, ¿cuánto cuesta una?",o:["Menos de 50 €","50–70 €","70–90 €","Más de 90 €","No hago sesiones individuales"]},
+  {id:"precioOtros",ty:"check",l:"¿Y tus grupos, talleres o cursos?",h:"Si quieres, escribe el precio exacto: «taller mensual, 45 € al mes».",o:["Menos de 30 €","30–60 €","60–100 €","Más de 100 €","Cuota mensual","Por taller suelto","No hago grupos ni talleres"],oth:1},
+  m("mas1")]},
+ {t:"Cómo te llega la gente",q:[
+  {id:"llega",ty:"check",l:"¿Por dónde llega la gente nueva?",o:["Boca a boca","Me derivan otros profesionales","Google","Instagram","Mi web","Doctoralia u otros directorios","Mutuas o aseguradoras","Colegio profesional","Charlas o talleres","Newsletter","Prensa","No lo sé"],oth:1},
+  {id:"encaja",ty:"check",l:"¿Con quién te gusta más trabajar?",o:["Mujeres","Hombres","Parejas","Familias","Infancia","Adolescentes","Personas mayores","Embarazo y posparto","Dolor crónico","Duelo","Ansiedad o estrés","Otros profesionales"],oth:1},
+  {id:"noencaja",ty:"check",l:"¿Quién te llega que no encaja contigo?",o:["Busca algo que no hago","No puede pagar el precio","Quiere resultados rápidos","Viene sin saber qué es lo mío"],oth:1},
+  {id:"preguntan",ty:"check",l:"¿Qué te preguntan antes de reservar?",o:["Precio","Si es para su caso","Cuánto dura el proceso","Si es en línea","Horarios","Si lo cubre la mutua","Tu formación","Cómo es la primera sesión","Si hay que llevar algo"],oth:1},
+  {id:"saber",ty:"check",l:"¿Qué te gustaría que la gente supiera antes de llegar?",o:["Mi enfoque","Para quién es","Qué acompaño y qué no","Cómo es una sesión","Mi formación","Precios y cómo reservar"],oth:1},
+  m("mas2")]},
+ {t:"Lo digital hoy",q:[
+  {id:"tiene",ty:"check",l:"¿Qué tienes?",h:"Marca todo, aunque esté abandonado o lo uses poco.",o:["Web","Ficha de Google","Instagram","Facebook","LinkedIn","TikTok","YouTube","Substack","Newsletter","WhatsApp Business","Doctoralia","Sistema de reservas","Cobro en línea","Programa de gestión de consulta","Grupo de WhatsApp","Nada de esto"],oth:1},
+  {id:"abandonado",ty:"check",l:"¿Qué está abandonado o a medias?",o:["Web","Ficha de Google","Instagram","Facebook","LinkedIn","TikTok","YouTube","Substack","Newsletter","Doctoralia","Sistema de reservas","Grupo de WhatsApp","Nada"],oth:1},
+  {id:"encarga",ty:"radio",l:"¿Quién se encarga hoy?",o:["Yo","Alguien de mi entorno","Una persona o empresa externa","Nadie"]},
+  {id:"accesos",ty:"radio",l:"¿Tienes tus contraseñas y accesos?",o:["Todos","Algunos","No sé dónde están","Los tiene otra persona"]},
+  {id:"horas",ty:"radio",l:"¿Cuántas horas a la semana le dedicas?",o:["Menos de 2","De 2 a 5","De 5 a 10","Más de 10"]},
+  {id:"cuando",ty:"check",l:"¿En qué momento lo haces?",o:["Entre sesiones","Por la noche","El fin de semana","Cuando puedo","No lo hago"]},
+  {id:"funciono",ty:"check",l:"¿Qué te ha funcionado alguna vez?",o:["El boca a boca","Que mi red compartiera","Flyers o carteles","Charlas o talleres gratuitos","Instagram","Google","Mi web","Newsletter","Colaborar con otros profesionales","Nada todavía"],oth:1},
+  {id:"dejaste",ty:"check",l:"Lo que has probado y has dejado, ¿por qué lo dejaste?",o:["Falta de tiempo","No veía resultados","Me exponía demasiado","Era caro","No sonaba a mí","No he probado nada"],oth:1},
+  m("mas3")]},
+ {t:"Tu comunicación",q:[
+  {id:"conseguir",ty:"check",l:"¿Qué te gustaría conseguir?",h:"Marca todas las que quieras.",o:["Pacientes nuevos","Llenar huecos","Que me encuentren en Google","Gente que encaje mejor","Llenar grupos o talleres","Subir precios","Que se entienda lo que hago","Ser referente en mi tema","Que me deriven otros profesionales","Vender un curso o formación"],oth:1},
+  {id:"sonar",ty:"check",l:"¿Cómo te gustaría sonar?",o:["Cercana","Profesional","Divulgativa","Serena","Poética","Directa","Con humor"],oth:1},
+  {id:"cara",ty:"radio",l:"¿Quieres mostrar tu cara?",o:["Sí","No","A veces","No lo sé"]},
+  {id:"voz",ty:"radio",l:"¿Y tu voz o vídeo?",o:["Vídeo sí","Solo audio","Solo texto e imagen","No lo sé"]},
+  {id:"nunca",ty:"check",l:"¿Qué no harías nunca?",o:["Mostrar mi vida personal","Bailes, retos o tendencias","Hablar de casos","Prometer resultados","Vender con insistencia","Opinar de temas polémicos","Publicar a diario","Usar testimonios"],oth:1},
+  {id:"temas",ty:"check",l:"¿De qué temas podrías hablar horas?",h:"Marca hasta tres y, si quieres, concreta abajo.",o:["Mi enfoque o método","Las preguntas que me hacen","Mitos de mi campo","El cuerpo","Las emociones","Las relaciones","La maternidad y la crianza","El cuidado propio","La creatividad","El duelo","El dolor","La alimentación"],oth:1},
+  {id:"llamas",ty:"radio",l:"¿Cómo llamas a quien acompañas?",o:["Pacientes","Clientes","Personas","Alumnas o alumnos","Mujeres","Por su nombre"],oth:1},
+  {id:"palabras",ty:"check",l:"¿Qué palabras no usarías nunca?",o:["Empoderar","Sanar","Tóxico","Transformar tu vida","Mejor versión","Resonar","Detox","Cura","Paciente","Clienta"],oth:1},
+  {id:"material",ty:"check",l:"¿Qué material tienes?",o:["Textos escritos","Artículos","Fotos tuyas","Fotos del espacio","Vídeos","Logo","Colores y tipografías","Charlas o talleres grabados","Podcast","Presentaciones","Un programa o taller ya diseñado","Grupos en marcha","Ideas sin desarrollar","Nada"],oth:1},
+  m("mas4")]},
+ {t:"Mensajes y comentarios",q:[
+  {id:"escriben",ty:"check",l:"¿Por dónde te escribe la gente?",o:["Mensajes de Instagram","Comentarios","WhatsApp","Correo","Teléfono","Formulario de la web","Reseñas de Google","Doctoralia"],oth:1},
+  {id:"cuantos",ty:"radio",l:"¿Cuántos mensajes recibes a la semana?",o:["Casi ninguno","1–5","5–15","Más de 15"]},
+  {id:"tipo",ty:"check",l:"¿Qué te escriben?",o:["Precio y horarios","Pedir cita","Dudas sobre si es para ellos","Cosas personales o desahogos","Consultas clínicas","Agradecimientos","Propuestas de colaboración","Spam"],oth:1},
+  {id:"tardas",ty:"radio",l:"¿Cuánto tardas en responder?",o:["El mismo día","1–2 días","Más","A veces no respondo"]},
+  {id:"sienta",ty:"check",l:"¿Cómo te sienta?",o:["Me gusta","Me agobia","Me invade","Me da culpa no responder","Me da igual"]},
+  {id:"responder",ty:"radio",l:"¿Qué te parecería que respondiéramos con tu voz?",o:["Bien, todo lo que no sea personal","Solo lo práctico (precio, horario, cita)","Prefiero hacerlo yo","No lo sé"]},
+  m("mas5")]},
+ {t:"Tu día a día",q:[
+  {id:"cita",ty:"check",l:"¿Cómo te piden cita?",o:["WhatsApp","Teléfono","Correo","Mensajes de redes","Calendly u otro sistema","Doctoralia","Programa de consulta"],oth:1},
+  {id:"llevas",ty:"check",l:"¿Dónde llevas la agenda?",o:["Papel","Calendario del móvil","Google Calendar","Programa de consulta"],oth:1},
+  {id:"recordatorios",ty:"radio",l:"¿Mandas recordatorios de cita?",o:["A mano","Automáticos","No mando"]},
+  {id:"faltan",ty:"radio",l:"¿Te pasa que la gente cancela tarde o no viene?",o:["Casi nunca","A veces","A menudo"]},
+  {id:"cobras",ty:"check",l:"¿Cómo cobras?",o:["Efectivo","Bizum","Transferencia","Tarjeta en consulta","Pago por adelantado en línea","Mutua"],oth:1},
+  {id:"facturas",ty:"radio",l:"¿Cómo haces las facturas?",o:["A mano","Excel o Word","Programa de facturación","Gestoría","No hago"]},
+  {id:"notas",ty:"check",l:"¿Dónde guardas tus notas e historias?",h:"Solo dónde; nunca nos cuentes su contenido.",o:["Papel","Word o similar","Programa específico"],oth:1},
+  {id:"datos",ty:"radio",l:"¿Tienes consentimientos y textos de protección de datos?",o:["Sí, firmados","En papel","No sé si están bien","No"]},
+  {id:"repites",ty:"check",l:"¿Qué mandas una y otra vez?",o:["Bienvenida y primera cita","Cómo llegar","Precios","Fichas o ejercicios","Información de talleres","Facturas","Recordatorios","Seguimiento al terminar"],oth:1},
+  {id:"grupos",ty:"check",l:"¿Cómo gestionas grupos y talleres?",o:["Inscripción por mensajes","Formulario","Plataforma","Lista de espera a mano","No hago grupos"],oth:1},
+  {id:"correo",ty:"radio",l:"¿Usas un correo solo para el trabajo?",o:["Sí","Es el mismo que el personal","Tengo varios mezclados"]},
+  {id:"pagas",ty:"check",l:"¿Qué herramientas pagas hoy?",h:"Si sabes lo que cuestan, escríbelo abajo.",o:["Ninguna","Agenda o reservas","Programa de consulta","Facturación","Correo o dominio","Web","Canva","Newsletter","Videollamadas","Almacenamiento (Drive, Dropbox…)","Directorios (Doctoralia…)"],oth:1},
+  {id:"odias",ty:"check",l:"¿Qué tareas repetitivas odias más?",o:["Responder mensajes","Agendar y cambiar citas","Recordatorios","Cobrar y perseguir pagos","Facturas","Mandar información de talleres","Organizarme","Ordenar archivos y documentos","El correo"],oth:1},
+  {id:"tiempo",ty:"check",l:"Fuera de la consulta, ¿en qué se te va más tiempo cada semana?",o:["Mensajes y WhatsApp","Correo","Agenda y citas","Cobros y facturas","Redes sociales","Preparar materiales","Organizar talleres","Formación","Papeles y administración"],oth:1},
+  {id:"solo",ty:"check",l:"¿Qué te gustaría que pasara solo, sin que tuvieras que hacer nada?",o:["Que la gente reserve sola","Que lleguen los recordatorios","Que se cobre al reservar","Que salgan las facturas","Que llegue la bienvenida y la información","Que se inscriban solas a talleres","Que se responda lo práctico (precios, horarios)","Que el contacto se guarde en una lista","Que se publique en redes"],oth:1},
+  {id:"tecno",ty:"scale",l:"¿Qué tal te llevas con la tecnología?",lo:"Me cuesta mucho",hi:"Me muevo bien"},
+  {id:"aparatos",ty:"check",l:"¿Con qué trabajas?",o:["Móvil","Ordenador","Tablet","Mac","Windows","Linux"]},
+  m("mas6")]},
+ {t:"Lo que te pesa y hacia dónde vas",q:[
+  {id:"desgasta",ty:"check",l:"¿Qué es lo que más te desgasta?",o:["Pensar qué publicar","Exponerme","Mensajes a todas horas","La parte técnica","Seguir el ritmo","No ver resultados","Que invada mi tiempo personal","Sentir que debería hacer más","Compararme","La administración"],oth:1},
+  {id:"drena",ty:"scale",l:"Del 1 al 5, ¿cuánto te drena?",lo:"Casi nada",hi:"Muchísimo"},
+  {id:"frena",ty:"check",l:"¿Qué te frena para delegar?",o:["La privacidad","Que no suene a mí","Perder el control","El coste","No saber en quién confiar","No tener tiempo para explicarlo"],oth:1},
+  {id:"tres",ty:"check",l:"¿Qué tendría que pasar en 3 meses para decir «ha merecido la pena»?",o:["Recuperar horas","Dejar de pensar en redes","Agenda más llena","Gente que encaje mejor","Que se entienda lo que hago","Sentirme tranquila con lo digital","Un taller lleno"],oth:1},
+  {id:"anio",ty:"check",l:"¿Y en un año?",o:["Recuperar horas","Agenda más llena","Gente que encaje mejor","Subir precios","Trabajar menos días","Abrir grupos","Tener lista de espera"],oth:1},
+  {id:"tresanios",ty:"check",l:"¿Dónde te gustaría estar en tres años?",o:["Igual, pero con menos carga","Más grupos que sesiones","Formar a profesionales","Trabajar en línea","Un espacio propio","Escribir un libro","Especializarme","Trabajar menos"],oth:1},
+  m("mas7")]},
+ {t:"Para terminar",q:[
+  {id:"fechas",ty:"check",l:"¿Qué fechas importantes tienes en los próximos meses?",h:"Escribe abajo cuándo.",o:["Algo nuevo que lanzar","Un taller o grupo","Un retiro","Vacaciones","Cierre de año o de temporada","Una charla o evento","No tengo nada previsto"],oth:1},
+  {id:"invertir",ty:"radio",l:"¿Cuánto has pensado invertir al mes?",o:["Menos de 200 €","200–400 €","400–700 €","Más de 700 €","No lo sé"]},
+  {id:"canal",ty:"radio",l:"¿Cómo prefieres que nos comuniquemos?",o:["Correo","WhatsApp","Llamada","Me da igual"]},
+  {id:"libre",ty:"area",l:"Lo que quieras contarnos y no te hemos preguntado",h:"Aquí, o en un audio a nuestro WhatsApp."}]}
+];
+const Q=S.flatMap(s=>s.q);
+const KEY="formulario-auditoria-v1";
+const ENDPOINT="https://formsubmit.co/ajax/e65d2fcea8449f22d0556cdd7ce7f854";
+const $=id=>document.getElementById(id);
+const form=$("f"),msg=$("msg"),copyBox=$("copyBox");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+
+function qHtml(x,n){
+ const lab=`${n?`<span class="num">${n}.</span>`:""}${x.l}`,help=x.h?`<p class="h">${x.h}</p>`:"";
+ let body;
+ if(x.ty==="radio"||x.ty==="check"){
+  const type=x.ty==="radio"?"radio":"checkbox";
+  body=`<fieldset class="q"><legend>${lab}</legend>${help}<div class="opts">${x.o.map((o,j)=>`<label class="op"><input type="${type}" name="${x.id}" value="${esc(o)}"><span>${o}</span></label>`).join("")}</div>${x.oth?`<input class="other" type="text" name="${x.id}_otro" id="${x.id}_otro" placeholder="Otro, o algo que quieras añadir" aria-label="Otro, o algo que quieras añadir">`:""}</fieldset>`;
+ }else if(x.ty==="scale"){
+  body=`<fieldset class="q"><legend>${lab}</legend><div class="opts scale">${[1,2,3,4,5].map(v=>`<label class="op"><input type="radio" name="${x.id}" value="${v}"><span>${v}</span></label>`).join("")}</div><div class="ends"><span>${x.lo}</span><span>${x.hi}</span></div></fieldset>`;
+ }else if(x.ty==="area"){
+  body=`<div class="q"><label for="${x.id}">${lab}</label>${help}<textarea id="${x.id}" name="${x.id}"></textarea></div>`;
+ }else if(x.ty==="num"){
+  body=`<div class="q"><label for="${x.id}">${lab}</label>${help}<input type="number" min="0" inputmode="numeric" id="${x.id}" name="${x.id}"><span class="unit">${x.u}</span></div>`;
+ }else{
+  body=`<div class="q"><label for="${x.id}">${lab}</label>${help}<input type="text" id="${x.id}" name="${x.id}"></div>`;
+ }
+ return x.sub?`<div class="sub" id="w_${x.id}" hidden>${body}</div>`:`<div id="w_${x.id}">${body}</div>`;
+}
+
+function render(){
+ let n=0;
+ $("secs").innerHTML=S.map((s,i)=>`<section class="sec" id="parte-${i+1}"><h2><span class="n">${i+1}</span>${s.t}</h2>${s.q.map(x=>qHtml(x,x.sub?0:++n)).join("")}</section>`).join("");
+ $("nav").innerHTML=S.map((s,i)=>`<a href="#parte-${i+1}" id="nav${i}" data-s="${i+1}">${s.t}</a>`).join("");
+}
+
+function collect(){
+ const fd=new FormData(form),o={};
+ for(const x of Q){
+  if(x.ty==="check")o[x.id]=fd.getAll(x.id).map(String);
+  else o[x.id]=(fd.get(x.id)||"").toString().trim();
+  if(x.oth)o[x.id+"_otro"]=(fd.get(x.id+"_otro")||"").toString().trim();
+ }
+ return o;
+}
+const visible=(x,o)=>!x.when||x.when(o);
+const filled=(o,x)=>(Array.isArray(o[x.id])?o[x.id].length>0:!!o[x.id])||(x.oth&&!!o[x.id+"_otro"]);
+
+function restore(o){
+ if(!o||typeof o!=="object")return;
+ for(const x of Q){
+  const v=o[x.id];
+  if(x.ty==="radio"||x.ty==="check"||x.ty==="scale"){
+   const vals=(Array.isArray(v)?v:[v]).map(a=>String(a??""));
+   form.querySelectorAll(`input[name="${x.id}"]`).forEach(i=>{i.checked=vals.includes(i.value)});
+  }else{const el=$(x.id);if(el)el.value=v??"";}
+  if(x.oth&&$(x.id+"_otro"))$(x.id+"_otro").value=o[x.id+"_otro"]??"";
+ }
+}
+
+function update(){
+ const o=collect();
+ for(const x of Q)if(x.when)$("w_"+x.id).hidden=!x.when(o);
+ const shown=Q.filter(x=>visible(x,o));
+ const n=shown.filter(x=>filled(o,x)).length;
+ S.forEach((s,i)=>{const qs=s.q.filter(x=>visible(x,o));$("nav"+i).classList.toggle("done",qs.filter(x=>filled(o,x)).length>=Math.ceil(qs.length/2))});
+ const pct=100*n/shown.length;
+ $("fill").style.width=pct.toFixed(1)+"%";
+ $("track").setAttribute("aria-valuenow",Math.round(pct));
+ $("count").textContent=`${n} de ${shown.length}`;
+ return o;
+}
+
+/* Hidden follow-ups are not sent */
+function clean(o){
+ const r={};
+ for(const x of Q){if(!visible(x,o))continue;r[x.id]=o[x.id];if(x.oth)r[x.id+"_otro"]=o[x.id+"_otro"];}
+ return r;
+}
+function asText(o){
+ return S.map((s,i)=>`== ${i+1}. ${s.t} ==\n`+s.q.filter(x=>visible(x,o)).map(x=>{
+  let v=o[x.id];if(Array.isArray(v))v=v.join(", ");
+  if(x.oth&&o[x.id+"_otro"])v=(v?v+", ":"")+o[x.id+"_otro"];
+  return `${x.l}\n→ ${v||"(sin respuesta)"}`;
+ }).join("\n\n")).join("\n\n");
+}
+function show(kind,html){msg.className="msg show "+kind;msg.innerHTML=html;}
+function saveDraft(){try{localStorage.setItem(KEY,JSON.stringify(collect()))}catch(e){}}
+const smooth=()=>matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+
+render();
+try{restore(JSON.parse(localStorage.getItem(KEY)||"null"))}catch(e){}
+update();
+
+form.addEventListener("change",e=>{
+ /* "Ninguna de estas" excludes the rest of the list */
+ const t=e.target;
+ if(t.name==="tiene"&&t.checked){
+  const none=t.value==="Nada de esto";
+  form.querySelectorAll('input[name="tiene"]').forEach(i=>{if(i!==t&&(none||i.value==="Nada de esto"))i.checked=false});
+ }
+ update();saveDraft();
+});
+form.addEventListener("input",()=>{update();saveDraft();});
+$("nav").addEventListener("click",e=>{const a=e.target.closest("a[data-s]");if(!a)return;e.preventDefault();$("parte-"+a.dataset.s).scrollIntoView({behavior:smooth()});});
+
+function flat(o){
+ const r={};
+ for(const x of Q){
+  if(!visible(x,o)){r[x.id]="";continue;}
+  let v=o[x.id];if(Array.isArray(v))v=v.join(", ");
+  if(x.oth&&o[x.id+"_otro"])v=(v?v+", ":"")+"Otro: "+o[x.id+"_otro"];
+  r[x.id]=v||"";
+ }
+ return r;
+}
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+ const o=update();
+ if(!Q.some(x=>visible(x,o)&&filled(o,x))){show("warn","<p>Todavía no has respondido ninguna pregunta.</p>");return;}
+ const b=$("send");b.disabled=true;b.textContent="Enviando…";
+ const body={...flat(o),resumen:asText(o),_subject:"Formulario de auditoría"+(o.nombre?": "+o.nombre:""),_template:"table",_captcha:"false",_honey:$("botf").value};
+ let ok=false;
+ try{const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));ok=r.ok&&String(j.success)!=="false";}catch(err){ok=false;}
+ b.disabled=false;b.textContent="Enviar respuestas";
+ if(ok){try{localStorage.removeItem(KEY)}catch(e){}form.reset();update();show("ok","<h3>¡Gracias! Hemos recibido tus respuestas.</h3><p>Las leemos antes de la auditoría.</p>");}
+ else show("warn","<h3>No se han podido enviar.</h3><p>Tus respuestas siguen en esta página. Inténtalo de nuevo en un momento o pulsa «Copiar respuestas» y mándalas por WhatsApp o email a nuestro WhatsApp.</p>");
+ msg.scrollIntoView({behavior:smooth(),block:"center"});
+});
+
+$("copy").addEventListener("click",async()=>{
+ const t=asText(update());
+ try{await navigator.clipboard.writeText(t);show("ok","<p>Respuestas copiadas. Ya puedes pegarlas en un WhatsApp o un email.</p>");copyBox.style.display="none";}
+ catch(e){copyBox.value=t;copyBox.style.display="block";copyBox.focus();copyBox.select();show("warn","<p>No se ha podido copiar automáticamente. Selecciona el texto de abajo y cópialo.</p>");}
+});
+
+let armed=false,armT=0;
+$("reset").addEventListener("click",()=>{
+ const b=$("reset");
+ if(!armed){armed=true;b.textContent="Pulsa otra vez para borrar todo";armT=setTimeout(()=>{armed=false;b.textContent="Empezar de cero"},4000);return;}
+ clearTimeout(armT);armed=false;b.textContent="Empezar de cero";
+ form.reset();try{localStorage.removeItem(KEY)}catch(e){}
+ copyBox.style.display="none";msg.className="msg";update();
+});
+}
+</script>
+</body>
+</html>
