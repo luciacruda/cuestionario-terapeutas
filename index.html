@@ -7,6 +7,10 @@
 <title>Tu vida digital como terapeuta</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<script>
+/* Si algo falla en el móvil, lo enseña en pantalla para poder arreglarlo */
+window.onerror=function(m,s,l,c){var d=document.getElementById("errjs");if(!d){d=document.createElement("pre");d.id="errjs";d.style.cssText="white-space:pre-wrap;background:#fde8e8;color:#600;padding:12px;margin:12px;font:13px monospace;border-radius:8px";(document.body||document.documentElement).appendChild(d);}d.textContent+="Error: "+m+" (línea "+l+":"+c+")\n"+navigator.userAgent+"\n";};
+</script>
 <style>
 /* VOICE  calm, warm, unhurried: a therapist giving us ten minutes of rest-time
    IDEA   a breathing pause: the form behaves like a quiet session sheet, one question at a time down the page
@@ -131,8 +135,7 @@ const S=[
   {id:"profesion",ty:"radio",l:"¿Cuál es tu profesión?",o:["Psicología","Fisioterapia","Masaje"],oth:1},
   {id:"anios",ty:"radio",l:"¿Cuántos años llevas ejerciendo?",o:["Menos de 3","De 3 a 10","Más de 10"]},
   {id:"modo",ty:"check",l:"¿Cómo trabajas?",h:"Puedes marcar varias.",o:["Por mi cuenta","En un centro","En equipo","Alquilo sala por horas","En línea desde casa"],oth:1},
-  {id:"formato",ty:"radio",l:"¿Atiendes en persona, en línea o de las dos formas?",o:["En persona","En línea","De las dos formas"]},
-  {id:"sesiones",ty:"radio",l:"¿Cuántas sesiones haces a la semana, aproximadamente?",o:["Menos de 10","De 10 a 20","De 20 a 30","Más de 30"]}]},
+  {id:"formato",ty:"radio",l:"¿Atiendes en persona, en línea o de las dos formas?",o:["En persona","En línea","De las dos formas"]}]},
  {t:"Tu vida digital hoy",q:[
   {id:"usa",ty:"check",l:"¿Qué usas hoy?",h:"Marca todo lo que tengas, aunque no lo uses mucho.",o:["Web","Ficha de Google",...REDES,"Newsletter","Sistema de reservas","Cobro en línea","Ninguna de estas"],oth:1},
   {id:"quiereRed",ty:"radio",sub:1,l:"No tienes redes sociales. ¿Te gustaría tener alguna?",o:["Sí","No","No lo sé"],when:a=>a.usa.length>0&&!a.usa.some(x=>REDES.includes(x))},
