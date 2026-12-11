@@ -124,7 +124,7 @@ footer{color:var(--mut);font-size:15px}
 </main>
 
 <script>
-{
+(function(){"use strict";
 const MAS={ty:"area",l:"¿Algo más?",h:"Lo que no encaje en las opciones, con tus palabras. Si prefieres contarlo hablando, mándanos un audio a nuestro WhatsApp."};
 const m=id=>({...MAS,id});
 const S=[
@@ -349,7 +349,7 @@ $("reset").addEventListener("click",()=>{
  form.reset();try{localStorage.removeItem(KEY)}catch(e){}
  copyBox.style.display="none";msg.className="msg";update();
 });
-}
+})();
 </script>
 </body>
 </html>
